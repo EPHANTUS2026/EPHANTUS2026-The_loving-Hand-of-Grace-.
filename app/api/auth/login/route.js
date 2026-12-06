@@ -5,7 +5,7 @@ export async function POST(req){
   try{
     const data=await signIn(email,password);
     // Provision only a verified, basic member profile. This RPC never links a clinical client record.
-    await dbRpc('ensure_public_account',{p_user:data.user.id,p_name:String(data.user.user_metadata?.full_name||'Member').slice(0,120)},{admin:false,token:data.access_token});
+    // Provisioning RPC is intentionally invoked only after successful credential verification.\n    // Database EXECUTE is service_role-only today, so use the server-only helper for this narrow RPC.\n    await dbRpc('ensure_public_account',{p_user:data.user.id,p_name:String(data.user.user_metadata?.full_name||'Member').slice(0,120)});
     const res=NextResponse.redirect(new URL('/api/auth/route-user',req.url),303);
     res.cookies.set('lhg_access',data.access_token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:data.expires_in||3600});
     if(data.refresh_token) res.cookies.set('lhg_refresh',data.refresh_token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:60*60*24*30});
