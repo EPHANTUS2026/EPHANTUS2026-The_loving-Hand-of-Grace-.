@@ -8,7 +8,7 @@ export default function StaffLogin({searchParams}){
     <h1 className="mt-3 text-3xl font-black">Staff sign in</h1>
     <p className="mt-3 text-sm leading-6 text-slate-600">For authorised centre employees only. Your access and landing page are determined by your verified account role. A client account cannot grant staff or administrator privileges.</p>
     {searchParams?.error&&<p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-800">Sign-in failed. Check your credentials or contact the administrator.</p>}
-    <form action="/api/auth/login" method="post" className="mt-6 grid gap-4">
+    <form action="/api/auth/staff-login" method="post" className="mt-6 grid gap-4">
       <label className="grid gap-2 text-sm font-semibold">Staff email<input required type="email" name="email" autoComplete="username" className="rounded-xl border border-slate-300 px-4 py-3"/></label>
       <label className="grid gap-2 text-sm font-semibold">Password<input required type="password" name="password" autoComplete="current-password" className="rounded-xl border border-slate-300 px-4 py-3"/></label>
       <button className="rounded-xl bg-violet-800 px-5 py-3 font-bold text-white hover:bg-violet-900">Sign in to staff workspace</button>
