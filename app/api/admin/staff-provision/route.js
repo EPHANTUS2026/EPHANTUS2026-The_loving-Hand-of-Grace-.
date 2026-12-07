@@ -9,7 +9,7 @@ async function adminRequest(path, method, body) {
   if (!SUPABASE_URL || !SERVICE_KEY) throw new Error('Server-side Supabase admin configuration is missing.');
   const response = await fetch(`${SUPABASE_URL}${path}`, {
     method, cache: 'no-store',
-    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, 'Content-Type': 'application/json' },
+    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
     body: body ? JSON.stringify(body) : undefined
   });
   const payload = await response.json().catch(() => null);
