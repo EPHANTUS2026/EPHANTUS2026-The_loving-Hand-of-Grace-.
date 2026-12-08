@@ -1,4 +1,5 @@
-import Link from 'next/link';\nimport StaffInviteForm from './StaffInviteForm';
+import Link from 'next/link';
+import StaffInviteForm from './StaffInviteForm';
 import { requireSession } from '@/lib/auth';
 import AppShell from '@/components/app/AppShell';
 import { adminNav } from '@/lib/nav';
@@ -18,7 +19,10 @@ export default async function StaffAccountGovernance() {
   const unlinked = staff.filter(s => !linked.has(s.id));
   const staffProfiles = profiles.filter(p => p.staff_id || !['client','family'].includes(p.role));
   return <AppShell title="Staff account governance" subtitle="Super Admin only · staff identity and profile linkage review" role="Super Admin" nav={adminNav}>
-    <section className="rounded-3xl border border-violet-200 bg-violet-50 p-5">\n      <h2 className="text-lg font-black text-slate-950">Create staff account</h2><p className="mt-1 text-sm text-slate-600">Invite staff securely by email; Super Admin assigns their role before first sign-in.</p><StaffInviteForm/>\n    </section>\n    <section className="rounded-3xl border border-violet-200 bg-violet-50 p-5">
+    <section className="rounded-3xl border border-violet-200 bg-violet-50 p-5">
+      <h2 className="text-lg font-black text-slate-950">Create staff account</h2><p className="mt-1 text-sm text-slate-600">Invite staff securely by email; Super Admin assigns their role before first sign-in.</p><StaffInviteForm/>
+    </section>
+    <section className="rounded-3xl border border-violet-200 bg-violet-50 p-5">
       <p className="text-xs font-black uppercase tracking-[.16em] text-violet-800">Governance / identity provisioning</p>
       <h2 className="mt-2 text-xl font-black text-slate-950">Staff provisioning controls</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">This page is protected for Super Admin only. Invitations and profile linkage are handled server-side; staff cannot self-register or assign themselves roles. Review provisioning outcomes and reconcile partial failures before retrying.</p>
