@@ -20,6 +20,9 @@ await postForm(`/api/operations/admissions/${admission.id}`,clinicianToken,{prio
 await transition(clinicianToken,admission.id,'assessment','admission_ready','Assessment → admission ready');
 await postForm(`/api/operations/admissions/${admission.id}/create-client`,admissionsToken,{legal_name:syntheticName,preferred_name:'Synthetic',preferred_language:'English',primary_programme:'Synthetic Residential Programme'},'Client record created');
 const clientId=(await restSelect('admissions',`id=eq.${admission.id}&select=client_id`))?.[0]?.client_id; if(!clientId)throw new Error('Client record was not linked to admission.'); console.log(`✓ linked client: ${clientId}`);
+const clinicianUserId=JSON.parse(Buffer.from(clinicianToken.split('.')[1],'base64url').toString()).sub;
+const clinicianProfile=(await restSelect('profiles',`auth_user_id=eq.${clinicianUserId}&select=staff_id`))?.[0]; if(!clinicianProfile?.staff_id)throw new Error('Synthetic clinician profile is not linked to a staff record.');
+await restInsert('staff_client_assignments',{staff_id:clinicianProfile.staff_id,client_id:clientId,scopes:['journey'],purposes:['care'],active:true}); console.log('✓ synthetic journey authority assigned');
 await transition(clinicianToken,admission.id,'admission_ready','admitted','Admission ready → admitted');
 await postForm('/api/operations/care-plans',counsellorToken,{client_id:clientId,title:'Synthetic Person-Centred Care Plan',summary_for_client:'Synthetic care plan used only for staging validation.',confidential_clinical_context:'Synthetic test context; no real patient information.',start_date:new Date().toISOString().slice(0,10)},'Care plan created');
 const carePlan=(await restSelect('care_plans',`client_id=eq.${clientId}&status=eq.active&select=*&limit=1`))?.[0]; if(!carePlan)throw new Error('Care plan not found.'); await transition(counsellorToken,admission.id,'admitted','treatment','Admitted → treatment');
