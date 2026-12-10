@@ -15,7 +15,8 @@ export async function POST(req,{params}){
  let flow=flows?.[0];
  if(flow) await dbUpdate('workflow_instances',`id=eq.${flow.id}`,{metadata:{...(flow.metadata||{}),client_id:client.id,client_code:code},updated_at:new Date().toISOString()},{token:s.token,admin:false});
  else flow=(await dbInsert('workflow_instances',{workflow_key:'recovery_journey',entity_type:'admission',entity_id:a.id,current_state:a.stage,status:'active',metadata:{reference:a.reference,client_id:client.id,client_code:code}},{token:s.token,admin:false}))?.[0];
- if(flow?.id) await dbInsert('workflow_tasks',{workflow_instance_id:flow.id,task_type:'client_record',title:'Complete linked client record and stage requirements',assigned_role:'counsellor',status:'queued',payload:{client_id:client.id,admission_id:a.id}},{token:s.token,admin:false});
+ // Task creation is a server-owned workflow operation, gated by the staff authorization above.
+ if(flow?.id) await dbInsert('workflow_tasks',{workflow_instance_id:flow.id,task_type:'client_record',title:'Complete linked client record and stage requirements',assigned_role:'counsellor',status:'queued',payload:{client_id:client.id,admission_id:a.id}});
  await dbInsert('audit_log',{actor_auth_user_id:s.user.id,actor_profile_id:s.profile.id,action:'client_record_created',entity_type:'client',entity_id:client.id,after_state:{client_code:code,admission_stage:a.stage},reason:`Created from ${a.reference}`});
  return NextResponse.redirect(new URL(`/staff/clients/${client.id}`,req.url),303);
 }
