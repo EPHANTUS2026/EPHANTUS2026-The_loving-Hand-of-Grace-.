@@ -45,8 +45,8 @@ assert.equal(new URL(landing.res.headers.get('location'),base).pathname,'/accoun
 
 const account=await appFetch('/account',{token});
 assert.equal(account.res.status,200,'Member account must be available to its signed-in owner');
-assert.ok(account.text.includes('Your account')&&account.text.includes('not yet connected to a care record'),'Member account must explain its limited scope');
-assert.ok(account.text.includes('No clinical notes')&&!account.text.includes('Treatment plans'),'Member account must not expose clinical records');
+assert.ok(account.text.includes('Your account')&&account.text.includes('This account is not yet connected to a care record'),'Member account must explain its limited scope');
+assert.ok(account.text.includes('No clinical notes, treatment plans, appointments or confidential recovery records are available here.'),'Member account must not expose clinical records');
 
 for(const path of ['/portal','/portal/recovery-passport','/staff','/admin']){
   const result=await appFetch(path,{token,redirect:'manual'});
