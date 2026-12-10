@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import { signUp } from '@/lib/supabase-rest';
+import { isSameOriginRequest } from '@/lib/request-security';
 
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(req){
+  if (!isSameOriginRequest(req)) return NextResponse.json({error:'Invalid request origin.'},{status:403});
   let form;
   try { form=await req.formData(); } catch { return NextResponse.json({error:'Invalid registration request.'},{status:400}); }
   const fullName=String(form.get('full_name')||'').trim();
