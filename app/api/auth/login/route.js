@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { signIn, dbRpc } from '@/lib/supabase-rest';
+import { isSameOriginRequest } from '@/lib/request-security';
 export async function POST(req){
+  if (!isSameOriginRequest(req)) return NextResponse.json({error:'Invalid request origin.'},{status:403});
   const form=await req.formData(); const email=String(form.get('email')||'').trim(); const password=String(form.get('password')||'');
   try{
     const data=await signIn(email,password);
