@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const launchAt = Date.UTC(2026, 11, 12, 15, 20, 0);
+const launchAt = Date.UTC(2026, 11, 12, 15, 30, 0);
 
 function getTimeRemaining() {
   const totalSeconds = Math.max(0, Math.floor((launchAt - Date.now()) / 1000));
@@ -36,8 +36,8 @@ export default function LaunchCountdown() {
     <div className="mb-8 inline-flex max-w-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/[.06] px-4 py-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:gap-5">
       <div className="shrink-0">
         <p className="text-[10px] font-bold uppercase tracking-[.18em] text-amber-300">Official website launch</p>
-        <time dateTime="2026-12-12T18:20:00+03:00" className="mt-1 block text-xs font-medium text-slate-300">
-          12 December 2026 · 6:20 PM EAT
+        <time dateTime="2026-12-12T18:30:00+03:00" className="mt-1 block text-xs font-medium text-slate-300">
+          12 December 2026 · 6:30 PM EAT
         </time>
       </div>
 
