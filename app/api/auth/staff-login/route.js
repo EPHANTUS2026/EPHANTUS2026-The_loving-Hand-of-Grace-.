@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { signIn, dbSelect } from '@/lib/supabase-rest';
+import { isSameOriginRequest } from '@/lib/request-security';
 
 const STAFF_ROLES = new Set([
   'counsellor','clinician','clinical_director','doctor','nurse','psychologist',
@@ -21,6 +22,7 @@ function setSessionCookies(response, data) {
 }
 
 export async function POST(req) {
+  if (!isSameOriginRequest(req)) return NextResponse.json({error:'Invalid request origin.'},{status:403});
   let form;
   try { form = await req.formData(); } catch {
     return NextResponse.redirect(new URL('/staff/login?error=1', req.url), 303);
