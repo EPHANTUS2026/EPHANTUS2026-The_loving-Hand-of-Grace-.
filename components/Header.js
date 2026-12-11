@@ -28,9 +28,12 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 shadow-[0_4px_24px_rgba(15,23,42,0.04)] backdrop-blur-xl">
       <div className="container-page flex h-[76px] items-center justify-between gap-5">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-3" onClick={closeMenu}>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-grace-800 text-lg font-black text-white shadow-sm ring-1 ring-grace-900/10">
-            LG
-          </span>
+          <img
+            src="/loving-hand-logo.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="h-12 w-12 shrink-0 rounded-full object-contain ring-1 ring-grace-900/10"
+          />
           <span className="min-w-0">
             <span className="block truncate text-sm font-extrabold tracking-tight text-slate-950 sm:text-base">
               The Loving Hand of Grace
